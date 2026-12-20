@@ -1,0 +1,13 @@
+check,passed
+Expected test records,True
+SHAP matrix dimensions,True
+Finite SHAP values,True
+SHAP additivity,True
+Original test score consistency,True
+Original classification consistency,True
+Importance percentage conservation,True
+Grouped contribution conservation,True
+Error category conservation,True
+Valid demonstration score,True
+Explanation engine additivity,True
+Individual explanations generated,True

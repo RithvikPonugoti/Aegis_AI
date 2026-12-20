@@ -1,0 +1,41 @@
+feature,data_type,description,missing_count,missing_percentage,unique_values
+event_id,str,Unique USGS earthquake identifier,0,0.0,181597
+time,str,Earthquake origin timestamp in UTC,0,0.0,181596
+latitude,float64,Epicenter latitude in degrees,0,0.0,138670
+longitude,float64,Epicenter longitude in degrees,0,0.0,146659
+depth_km,float64,Hypocenter depth in kilometers,0,0.0,30914
+magnitude,float64,Reported earthquake magnitude,0,0.0,152
+magnitude_type,str,Magnitude measurement scale,0,0.0,19
+place,str,USGS geographic location description,0,0.0,94086
+tsunami,int64,"USGS tsunami-related flag, not confirmed occurrence",0,0.0,2
+felt,float64,Number of submitted felt reports,153459,84.5053,857
+cdi,float64,Community decimal intensity,153459,84.5053,74
+mmi,float64,Estimated maximum Modified Mercalli Intensity,168835,92.9724,4482
+alert,str,USGS PAGER impact alert category,173147,95.3468,4
+significance,int64,USGS event significance score,0,0.0,888
+gap,float64,Azimuthal station coverage gap in degrees,17306,9.5299,2737
+rms,float64,Travel-time residual RMS in seconds,4876,2.6851,288
+nst,float64,Number of seismic stations used,67365,37.0959,737
+status,str,Event review status,0,0.0,2
+negative_depth_flag,int64,Indicator of negative reported depth,0,0.0,2
+has_pager_alert,int64,Indicator of available PAGER alert,0,0.0,2
+year,int64,Calendar year,0,0.0,26
+month,int64,Calendar month,0,0.0,12
+day,int64,Day of month,0,0.0,31
+hour,int64,UTC hour of occurrence,0,0.0,24
+weekday,int64,"Day of week, Monday equals zero",0,0.0,7
+quarter,int64,Calendar quarter,0,0.0,4
+hour_sin,float64,Cyclical hour sine encoding,0,0.0,22
+hour_cos,float64,Cyclical hour cosine encoding,0,0.0,22
+month_sin,float64,Cyclical month sine encoding,0,0.0,11
+month_cos,float64,Cyclical month cosine encoding,0,0.0,11
+magnitude_category,str,Project-defined magnitude grouping,0,0.0,5
+depth_category,str,"Shallow, intermediate or deep earthquake",0,0.0,3
+log10_energy_joules,float64,Approximate logarithmic seismic energy,0,0.0,152
+estimated_energy_joules,float64,Approximate seismic energy in joules,0,0.0,152
+latitude_sin,float64,Sine of latitude in radians,0,0.0,138670
+latitude_cos,float64,Cosine of latitude in radians,0,0.0,121348
+longitude_sin,float64,Sine of longitude in radians,0,0.0,144592
+longitude_cos,float64,Cosine of longitude in radians,0,0.0,140766
+hemisphere,str,Northern or Southern hemisphere,0,0.0,2
+elevated_alert,float64,"Binary PAGER target, unknown if unlabelled",173147,95.3468,2

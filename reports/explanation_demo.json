@@ -1,0 +1,23 @@
+{
+  "model": "XGBoost",
+  "model_score": 0.9584120512008667,
+  "threshold": 0.6915425062179565,
+  "classification": "Elevated",
+  "base_log_odds": 1.3660107851028442,
+  "feature_contributions": {
+    "magnitude": 4.829313278198242,
+    "depth_km": -1.2522457838058472,
+    "sphere_x": -2.762434482574463,
+    "sphere_y": 0.15917687118053436,
+    "sphere_z": 0.7976496815681458
+  },
+  "grouped_contributions": {
+    "Magnitude": 4.829313278198242,
+    "Depth": -1.2522457838058472,
+    "Geographic location": -1.8056079298257828
+  },
+  "dominant_feature": "Magnitude",
+  "calibrated": false,
+  "explanation_units": "Raw model margin (log-odds)",
+  "disclaimer": "Research classification only. Not an operational earthquake warning."
+}

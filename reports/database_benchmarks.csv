@@ -1,0 +1,7 @@
+benchmark,runs,mean_ms,median_ms,min_ms,max_ms
+Spatial - Without Index Scans,10,102.87819999999999,103.0415,100.659,104.605
+Spatial - With Index Scans,10,0.1042,0.103,0.102,0.112
+Magnitude - Without Index Scans,10,18.7625,18.731499999999997,18.58,19.15
+Magnitude - With Index Scans,10,0.0403,0.04,0.04,0.042
+Raw Grid Aggregation,10,43.9933,43.9165,43.573,44.516
+Materialized Grid,10,0.0084,0.008,0.008,0.01

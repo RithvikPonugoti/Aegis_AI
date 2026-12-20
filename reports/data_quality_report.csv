@@ -1,0 +1,19 @@
+column,data_type,missing_count,missing_pct,unique_values
+alert,str,173148,95.34686505357989,4
+mmi,float64,168836,92.97238956376171,4482
+felt,float64,153460,84.50533596184981,857
+cdi,float64,153460,84.50533596184981,74
+nst,float64,67365,37.09567285983326,737
+gap,float64,17306,9.52984063701142,2737
+rms,float64,4876,2.685051597484554,288
+time,"datetime64[us, UTC]",0,0.0,181597
+significance,int64,0,0.0,889
+event_id,str,0,0.0,181598
+tsunami,int64,0,0.0,2
+place,str,0,0.0,94088
+magnitude_type,str,0,0.0,22
+magnitude,float64,0,0.0,153
+depth_km,float64,0,0.0,30914
+longitude,float64,0,0.0,146660
+latitude,float64,0,0.0,138671
+status,str,0,0.0,3

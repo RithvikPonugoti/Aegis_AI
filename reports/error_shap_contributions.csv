@@ -1,0 +1,5 @@
+outcome,contribution_magnitude,contribution_depth,contribution_geography
+False negative,-0.48467296,-0.8504333,-2.363841
+False positive,0.1350302,-0.027725168,0.50581956
+True negative,-2.1157064,-1.6093931,-5.698329
+True positive,1.5920491,-0.27286702,0.002167764

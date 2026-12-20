@@ -1,0 +1,118 @@
+[
+  {
+    "model": "XGBoost",
+    "model_score": 0.9961000680923462,
+    "threshold": 0.6915425062179565,
+    "classification": "Elevated",
+    "base_log_odds": 1.3660107851028442,
+    "feature_contributions": {
+      "magnitude": 2.8413405418395996,
+      "depth_km": -0.28888434171676636,
+      "sphere_x": -0.4325934052467346,
+      "sphere_y": 0.4240593910217285,
+      "sphere_z": 1.632961392402649
+    },
+    "grouped_contributions": {
+      "Magnitude": 2.8413405418395996,
+      "Depth": -0.28888434171676636,
+      "Geographic location": 1.6244273781776428
+    },
+    "dominant_feature": "Magnitude",
+    "calibrated": false,
+    "explanation_units": "Raw model margin (log-odds)",
+    "disclaimer": "Research classification only. Not an operational earthquake warning.",
+    "case": "true_positive",
+    "event_id": "us6000pi9w",
+    "place": "2025 Southern Tibetan Plateau Earthquake",
+    "actual_alert": "red",
+    "magnitude": 7.1,
+    "depth_km": 10.0
+  },
+  {
+    "model": "XGBoost",
+    "model_score": 5.582899120781804e-07,
+    "threshold": 0.6915425062179565,
+    "classification": "Green",
+    "base_log_odds": 1.3660107851028442,
+    "feature_contributions": {
+      "magnitude": -4.430575847625732,
+      "depth_km": -2.5301551818847656,
+      "sphere_x": -5.422684669494629,
+      "sphere_y": -0.9652036428451538,
+      "sphere_z": -2.4157848358154297
+    },
+    "grouped_contributions": {
+      "Magnitude": -4.430575847625732,
+      "Depth": -2.5301551818847656,
+      "Geographic location": -8.803673148155212
+    },
+    "dominant_feature": "Geographic location",
+    "calibrated": false,
+    "explanation_units": "Raw model margin (log-odds)",
+    "disclaimer": "Research classification only. Not an operational earthquake warning.",
+    "case": "true_negative",
+    "event_id": "us6000r1uh",
+    "place": "96 km NE of Hihifo, Tonga",
+    "actual_alert": "green",
+    "magnitude": 5.2,
+    "depth_km": 42.226
+  },
+  {
+    "model": "XGBoost",
+    "model_score": 0.9824280142784119,
+    "threshold": 0.6915425062179565,
+    "classification": "Elevated",
+    "base_log_odds": 1.3660107851028442,
+    "feature_contributions": {
+      "magnitude": 4.420608043670654,
+      "depth_km": -1.2714171409606934,
+      "sphere_x": 0.7570935487747192,
+      "sphere_y": -1.2393373250961304,
+      "sphere_z": -0.009230688214302063
+    },
+    "grouped_contributions": {
+      "Magnitude": 4.420608043670654,
+      "Depth": -1.2714171409606934,
+      "Geographic location": -0.4914744645357132
+    },
+    "dominant_feature": "Magnitude",
+    "calibrated": false,
+    "explanation_units": "Raw model margin (log-odds)",
+    "disclaimer": "Research classification only. Not an operational earthquake warning.",
+    "case": "false_positive",
+    "event_id": "us7000pcdl",
+    "place": "210 km SSW of George Town, Cayman Islands",
+    "actual_alert": "green",
+    "magnitude": 7.6,
+    "depth_km": 14.326
+  },
+  {
+    "model": "XGBoost",
+    "model_score": 0.0015267389826476574,
+    "threshold": 0.6915425062179565,
+    "classification": "Green",
+    "base_log_odds": 1.3660107851028442,
+    "feature_contributions": {
+      "magnitude": 2.7572226524353027,
+      "depth_km": -0.8082515597343445,
+      "sphere_x": -6.305312156677246,
+      "sphere_y": -0.19134625792503357,
+      "sphere_z": -3.3014190196990967
+    },
+    "grouped_contributions": {
+      "Magnitude": 2.7572226524353027,
+      "Depth": -0.8082515597343445,
+      "Geographic location": -9.798077434301376
+    },
+    "dominant_feature": "Geographic location",
+    "calibrated": false,
+    "explanation_units": "Raw model margin (log-odds)",
+    "disclaimer": "Research classification only. Not an operational earthquake warning.",
+    "case": "false_negative",
+    "event_id": "us7000nzf3",
+    "place": "24 km WNW of Port-Vila, Vanuatu",
+    "actual_alert": "yellow",
+    "magnitude": 7.3,
+    "depth_km": 54.372
+  }
+]

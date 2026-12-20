@@ -1,0 +1,23 @@
+check,passed
+Expected record count,True
+Unique event IDs,True
+Valid geometries,True
+Correct CRS,True
+Grid count conservation,True
+Positive grid areas,True
+Cluster assignment completeness,True
+City count,True
+Activity index bounds,True
+Proximity count ordering,True
+GeoPackage layer: all_earthquakes,True
+GeoPackage layer: strong_earthquakes,True
+GeoPackage layer: major_earthquakes,True
+GeoPackage layer: pager_labelled,True
+Interactive map: global_earthquake_map.html,True
+Interactive map: spatial_cluster_map.html,True
+Interactive map: seismic_density_map.html,True
+Interactive map: city_activity_map.html,True
+Visualization: 01_spatial_clusters.png,True
+Visualization: 02_seismic_density.png,True
+Visualization: 03_city_activity_index.png,True
+Visualization: 04_city_proximity.png,True

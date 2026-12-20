@@ -1,0 +1,18 @@
+model,parameters,validation_average_precision,training_seconds
+Dummy,"{""strategy"": ""prior""}",0.056037884767166535,0.030219749998650514
+Logistic Regression,"{""C"": 0.01}",0.513149445231819,0.014226999999664258
+Logistic Regression,"{""C"": 0.1}",0.5108727094469572,0.007114166997780558
+Logistic Regression,"{""C"": 1}",0.5083524963889864,0.006692957998893689
+Logistic Regression,"{""C"": 10}",0.5083549775260296,0.006541292001202237
+Random Forest,"{""max_depth"": 5, ""min_samples_leaf"": 2}",0.667787423825809,0.5095478749935864
+Random Forest,"{""max_depth"": 5, ""min_samples_leaf"": 5}",0.6682484813143643,0.49556208300055005
+Random Forest,"{""max_depth"": 10, ""min_samples_leaf"": 2}",0.6800045704273099,0.5323725830021431
+Random Forest,"{""max_depth"": 10, ""min_samples_leaf"": 5}",0.7096906618729399,0.5220961249942775
+Random Forest,"{""max_depth"": null, ""min_samples_leaf"": 2}",0.6978800980196606,0.48888145799719496
+Random Forest,"{""max_depth"": null, ""min_samples_leaf"": 5}",0.6930737831495996,0.5349840420021792
+XGBoost,"{""max_depth"": 3, ""learning_rate"": 0.03}",0.6474051239731364,0.165160124997783
+XGBoost,"{""max_depth"": 3, ""learning_rate"": 0.1}",0.6653804892273125,0.14789212500181748
+XGBoost,"{""max_depth"": 5, ""learning_rate"": 0.03}",0.6999046228200676,0.22544433300208766
+XGBoost,"{""max_depth"": 5, ""learning_rate"": 0.1}",0.7274031946208281,0.2207833339998615
+XGBoost,"{""max_depth"": 7, ""learning_rate"": 0.03}",0.7039928652718817,0.3062343330020667
+XGBoost,"{""max_depth"": 7, ""learning_rate"": 0.1}",0.6989498807756456,0.29928962499980116

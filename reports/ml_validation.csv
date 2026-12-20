@@ -1,0 +1,14 @@
+check,passed
+Labelled dataset size,True
+No duplicate events,True
+No missing model features,True
+Chronological train-validation separation,True
+Chronological validation-test separation,True
+Dataset split conservation,True
+No event overlap,True
+Four model families evaluated,True
+Valid classification metrics,True
+Valid thresholds,True
+Complete test predictions,True
+Model reload consistency,True
+Model selected using validation data,True

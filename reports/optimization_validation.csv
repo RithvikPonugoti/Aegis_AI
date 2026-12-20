@@ -1,0 +1,13 @@
+check,passed
+Nonnegative allocations,True
+Integer allocations,True
+Supply capacity respected,True
+Demand limits respected,True
+Supply conservation,True
+Demand conservation,True
+Weighted shortage no worse than baseline,True
+Maximum possible total coverage,True
+Sensitivity coverage monotonic,True
+Sensitivity shortage monotonic,True
+Distance matrix finite,True
+Allocation report conservation,True

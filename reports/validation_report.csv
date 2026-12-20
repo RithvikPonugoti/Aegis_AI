@@ -1,0 +1,13 @@
+check,count
+duplicate_rows,0
+duplicate_event_ids,0
+invalid_latitude,0
+invalid_longitude,0
+magnitude_below_4_5,1
+magnitude_above_10,0
+negative_depth,12
+depth_above_800_km,0
+missing_event_id,0
+missing_timestamp,0
+missing_magnitude,0
+missing_depth,0

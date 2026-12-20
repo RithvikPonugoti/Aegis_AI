@@ -1,0 +1,7 @@
+hypothesis,test,statistic,p_value,effect_size,effect_type,sample_size,assumption_warning,adjusted_p_value,significant,decision
+H1: Magnitude vs elevated alert,Mann-Whitney U,2211801.5,3.2993783214734817e-56,0.48349016345008144,Rank-biserial correlation,8450,,1.3197513285893927e-55,True,Reject null hypothesis
+H2: Depth vs elevated alert,Mann-Whitney U,1160898.0,2.544597307829757e-13,-0.22136739496339397,Rank-biserial correlation,8450,,7.633791923489272e-13,True,Reject null hypothesis
+H3: Magnitude across alert categories,Kruskal-Wallis,268.7650594818295,5.710081417173304e-58,0.031466381657806006,Eta-squared H,8450,,2.8550407085866516e-57,True,Reject null hypothesis
+H4: Depth across alert categories,Kruskal-Wallis,54.151330172827514,1.0416972134212392e-11,0.006056278732278891,Eta-squared H,8450,,2.0833944268424784e-11,True,Reject null hypothesis
+H5: Depth category vs elevated alert,Chi-square,41.55648842981771,9.465056131121465e-10,0.07012793754867241,Cramer's V,8450,,9.465056131121465e-10,True,Reject null hypothesis
+H6: Magnitude vs label availability,Mann-Whitney U,1360883957.5,0.0,0.8602846820003784,Rank-biserial correlation,181597,,0.0,True,Reject null hypothesis

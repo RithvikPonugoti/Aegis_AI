@@ -1,0 +1,12 @@
+supply_center,affected_zone,allocated_units,distance_km,priority,transport_unit_km
+Hub A,Zone A,800,11.94,5,9555.44
+Hub A,Zone B,400,14.44,4,5777.33
+Hub B,Zone B,100,248.96,4,24895.5
+Hub B,Zone F,600,7.06,4,4238.49
+Hub B,Zone G,200,151.4,3,30279.32
+Hub C,Zone B,150,139.0,4,20849.48
+Hub C,Zone H,650,2.58,5,1675.66
+Hub D,Zone B,50,122.26,4,6112.83
+Hub D,Zone D,950,2.19,5,2082.68
+Hub E,Zone A,50,87.15,5,4357.34
+Hub E,Zone J,550,54.04,4,29720.27

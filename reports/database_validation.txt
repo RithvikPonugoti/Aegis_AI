@@ -1,0 +1,55 @@
+============================================================
+AEGIS AI - DATABASE INTEGRITY VALIDATION
+============================================================
+1. Record Count
+ total_records | unique_events | duplicates 
+---------------+---------------+------------
+        181597 |        181597 |          0
+(1 row)
+
+2. Spatial Geometry Validation
+ total_records | spatial_records | missing_geometries | invalid_geometries | invalid_srid 
+---------------+-----------------+--------------------+--------------------+--------------
+        181597 |          181597 |                  0 |                  0 |            0
+(1 row)
+
+3. Coordinate Consistency
+ coordinate_mismatches 
+-----------------------
+                     0
+(1 row)
+
+4. Temporal Coverage
+        earliest_event        |         latest_event          | total_years 
+------------------------------+-------------------------------+-------------
+ 2000-01-01 06:49:26.99+05:30 | 2026-01-01 04:34:28.213+05:30 |          26
+(1 row)
+
+5. Seismic Statistics
+ minimum_magnitude | maximum_magnitude | average_magnitude | minimum_depth | maximum_depth 
+-------------------+-------------------+-------------------+---------------+---------------
+               4.5 |               9.1 |             4.829 |        -2.261 |         700.9
+(1 row)
+
+6. PAGER Alert Distribution
+ alert_category | earthquake_count 
+----------------+------------------
+ Unknown        |           173147
+ green          |             8081
+ yellow         |              270
+ orange         |               59
+ red            |               40
+(5 rows)
+
+7. Database Storage
+ table_size | index_size | total_size 
+------------+------------+------------
+ 35 MB      | 36 MB      | 71 MB
+(1 row)
+
+8. Automated Integrity Assertions
+psql:database/03_validate_database.sql:116: NOTICE:  ALL DATABASE INTEGRITY ASSERTIONS PASSED
+DO
+============================================================
+DATABASE VALIDATION COMPLETE
+============================================================

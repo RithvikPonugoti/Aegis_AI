@@ -1,0 +1,3 @@
+method,allocated_units,unmet_demand,coverage_pct,weighted_unmet_demand,transport_unit_km,priority_5_coverage_pct
+Greedy baseline,4500,1500,75.0,4600,118831.93351335709,100.0
+OR-Tools optimized,4500,1500,75.0,3700,139544.33718118642,100.0

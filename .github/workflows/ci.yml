@@ -1,0 +1,19 @@
+name: AEGIS AI CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Python syntax
+        run: python -m compileall -q src api dashboard tests

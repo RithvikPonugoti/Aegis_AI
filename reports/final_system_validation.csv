@@ -1,0 +1,83 @@
+module,test,status,seconds
+tests.test_api,test_root,PASSED,0.004
+tests.test_api,test_health,PASSED,0.013
+tests.test_api,test_summary,PASSED,0.031
+tests.test_api,test_earthquake_limit,PASSED,0.005
+tests.test_api,test_magnitude_filter,PASSED,0.005
+tests.test_api,test_invalid_magnitude_range,PASSED,0.002
+tests.test_api,test_invalid_year_range,PASSED,0.002
+tests.test_api,test_invalid_limit,PASSED,0.002
+tests.test_api,test_nearby_hyderabad,PASSED,0.037
+tests.test_api,test_nearby_distance_order,PASSED,0.036
+tests.test_api,test_invalid_coordinates,PASSED,0.002
+tests.test_api,test_cities,PASSED,0.008
+tests.test_api,test_clusters,PASSED,0.005
+tests.test_api,test_yearly,PASSED,0.077
+tests.test_api,test_monthly,PASSED,0.081
+tests.test_api,test_models,PASSED,0.005
+tests.test_api,test_prediction,PASSED,0.976
+tests.test_api,test_invalid_prediction[magnitude-15],PASSED,0.002
+tests.test_api,test_invalid_prediction[depth_km-900],PASSED,0.002
+tests.test_api,test_invalid_prediction[latitude-100],PASSED,0.002
+tests.test_api,test_invalid_prediction[longitude-200],PASSED,0.002
+tests.test_api,test_explanation,PASSED,0.772
+tests.test_api,test_prediction_explanation_consistency,PASSED,0.008
+tests.test_api,test_feature_importance,PASSED,0.004
+tests.test_api,test_optimization,PASSED,0.004
+tests.test_api,test_scenarios,PASSED,0.003
+tests.test_api,test_swagger_documentation,PASSED,0.002
+tests.test_api,test_openapi_schema,PASSED,0.006
+tests.test_dashboard,test_dashboard_page[Overview],PASSED,0.77
+tests.test_dashboard,test_dashboard_page[Global Earthquake Explorer],PASSED,0.347
+tests.test_dashboard,test_dashboard_page[Spatial Intelligence],PASSED,0.279
+tests.test_dashboard,test_dashboard_page[City Intelligence],PASSED,0.319
+tests.test_dashboard,test_dashboard_page[Machine Learning Lab],PASSED,0.737
+tests.test_dashboard,test_dashboard_page[Earthquake Classifier],PASSED,0.24
+tests.test_dashboard,test_dashboard_page[Explainable AI],PASSED,0.767
+tests.test_dashboard,test_dashboard_page[Response Optimization],PASSED,0.322
+tests.test_dashboard,test_dashboard_page[Research & System Status],PASSED,0.243
+tests.test_dashboard,test_classifier_interaction,PASSED,0.39
+tests.test_data_pipeline,test_raw_dataset,PASSED,0.076
+tests.test_data_pipeline,test_cleaned_schema,PASSED,0.094
+tests.test_data_pipeline,test_feature_schema,PASSED,0.201
+tests.test_data_pipeline,test_unique_event_ids,PASSED,0.009
+tests.test_data_pipeline,test_no_duplicate_rows,PASSED,0.076
+tests.test_data_pipeline,test_latitude_range,PASSED,0.001
+tests.test_data_pipeline,test_longitude_range,PASSED,0.001
+tests.test_data_pipeline,test_magnitude_range,PASSED,0.001
+tests.test_data_pipeline,test_depth_values,PASSED,0.001
+tests.test_data_pipeline,test_required_fields,PASSED,0.002
+tests.test_data_pipeline,test_timestamp_range,PASSED,0.04
+tests.test_data_pipeline,test_tsunami_flags,PASSED,0.001
+tests.test_data_pipeline,test_negative_depth_flags,PASSED,0.001
+tests.test_data_pipeline,test_pager_alert_flags,PASSED,0.001
+tests.test_data_pipeline,test_data_retention,PASSED,0.0
+tests.test_data_pipeline,test_feature_row_preservation,PASSED,0.001
+tests.test_data_pipeline,test_temporal_features,PASSED,0.002
+tests.test_data_pipeline,test_cyclical_encoding,PASSED,0.004
+tests.test_data_pipeline,test_energy_estimation,PASSED,0.003
+tests.test_data_pipeline,test_magnitude_categories,PASSED,0.0
+tests.test_data_pipeline,test_depth_categories,PASSED,0.0
+tests.test_data_pipeline,test_elevated_alert_target,PASSED,0.031
+tests.test_data_pipeline,test_data_dictionary,PASSED,0.002
+tests.test_data_pipeline,test_dataset_documentation,PASSED,0.0
+tests.test_database,test_database_connection,PASSED,0.001
+tests.test_database,test_database_name,PASSED,0.001
+tests.test_database,test_postgis_extension,PASSED,0.001
+tests.test_database,test_earthquake_table_exists,PASSED,0.001
+tests.test_database,test_total_records,PASSED,0.021
+tests.test_database,test_unique_event_ids,PASSED,0.022
+tests.test_database,test_valid_coordinates,PASSED,0.027
+tests.test_database,test_valid_magnitude,PASSED,0.001
+tests.test_database,test_geometry_completeness,PASSED,0.021
+tests.test_database,test_geometry_validity,PASSED,0.032
+tests.test_database,test_spatial_reference_system,PASSED,0.021
+tests.test_database,test_geometry_coordinate_consistency,PASSED,0.024
+tests.test_database,test_temporal_coverage,PASSED,0.001
+tests.test_database,test_pager_label_count,PASSED,0.001
+tests.test_database,test_elevated_alert_count,PASSED,0.001
+tests.test_database,test_spatial_distance_accuracy,PASSED,0.001
+tests.test_database,test_hyderabad_proximity_query,PASSED,0.001
+tests.test_database,test_analytical_views,PASSED,0.158
+tests.test_database,test_materialized_grid,PASSED,0.002
+tests.test_database,test_database_indexes,PASSED,0.003

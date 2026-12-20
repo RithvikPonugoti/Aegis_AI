@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8efb9fa56292708120aa93fb6cb29b7f {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_8efb9fa56292708120aa93fb6cb29b7f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8efb9fa56292708120aa93fb6cb29b7f = L.map(
+                "map_8efb9fa56292708120aa93fb6cb29b7f",
+                {
+                    center: [15.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a558dc66fa7e7a5d6d69cad927a28e48 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a558dc66fa7e7a5d6d69cad927a28e48.addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+            var circle_marker_67ed2096d217faf3abbc64fbd8b2627f = L.circleMarker(
+                [35.6762, 139.6503],
+                {"bubblingMouseEvents": true, "color": "#ef4444ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.0, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_52459ef99ee8119eb8bb3626a89b187e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a0c972487b0c281e6cb29531bac4544f = $(`<div id="html_a0c972487b0c281e6cb29531bac4544f" style="width: 100.0%; height: 100.0%;"><b>Tokyo, Japan</b><br>Activity index: 100.00<br>Events within 500 km: 7,570<br>Strong events: 153<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_52459ef99ee8119eb8bb3626a89b187e.setContent(html_a0c972487b0c281e6cb29531bac4544f);
+            
+        
+
+        circle_marker_67ed2096d217faf3abbc64fbd8b2627f.bindPopup(popup_52459ef99ee8119eb8bb3626a89b187e)
+        ;
+
+        
+    
+    
+            var circle_marker_01dfb71b5c0da67bbbea6b7333b043e8 = L.circleMarker(
+                [-33.4489, -70.6693],
+                {"bubblingMouseEvents": true, "color": "#f45b2dff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f45b2dff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.338, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_266dec24a3a3c8fdc8bd98cce43248f9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_693bc9ab323c37c6ec3c428c4aa51441 = $(`<div id="html_693bc9ab323c37c6ec3c428c4aa51441" style="width: 100.0%; height: 100.0%;"><b>Santiago, Chile</b><br>Activity index: 83.38<br>Events within 500 km: 3,428<br>Strong events: 95<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_266dec24a3a3c8fdc8bd98cce43248f9.setContent(html_693bc9ab323c37c6ec3c428c4aa51441);
+            
+        
+
+        circle_marker_01dfb71b5c0da67bbbea6b7333b043e8.bindPopup(popup_266dec24a3a3c8fdc8bd98cce43248f9)
+        ;
+
+        
+    
+    
+            var circle_marker_29d1cf2c0639e7c6c9ae7523cefbd0fb = L.circleMarker(
+                [25.033, 121.5654],
+                {"bubblingMouseEvents": true, "color": "#f76622ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f76622ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.577, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_e44cbe9445f2403c6ee3bf11f8440213 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2220ea407fc80d8f2593fb373b93367c = $(`<div id="html_2220ea407fc80d8f2593fb373b93367c" style="width: 100.0%; height: 100.0%;"><b>Taipei, Taiwan</b><br>Activity index: 75.77<br>Events within 500 km: 2,475<br>Strong events: 64<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_e44cbe9445f2403c6ee3bf11f8440213.setContent(html_2220ea407fc80d8f2593fb373b93367c);
+            
+        
+
+        circle_marker_29d1cf2c0639e7c6c9ae7523cefbd0fb.bindPopup(popup_e44cbe9445f2403c6ee3bf11f8440213)
+        ;
+
+        
+    
+    
+            var circle_marker_a6612e7d8e45349d14e4342edfb2cf39 = L.circleMarker(
+                [-6.2088, 106.8456],
+                {"bubblingMouseEvents": true, "color": "#f86d1bff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f86d1bff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.091, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_f0f72f567c991bdaa4b058d07529a5ef = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6e0445b54a74820a625aac8dfb7322b5 = $(`<div id="html_6e0445b54a74820a625aac8dfb7322b5" style="width: 100.0%; height: 100.0%;"><b>Jakarta, Indonesia</b><br>Activity index: 70.91<br>Events within 500 km: 2,186<br>Strong events: 34<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_f0f72f567c991bdaa4b058d07529a5ef.setContent(html_6e0445b54a74820a625aac8dfb7322b5);
+            
+        
+
+        circle_marker_a6612e7d8e45349d14e4342edfb2cf39.bindPopup(popup_f0f72f567c991bdaa4b058d07529a5ef)
+        ;
+
+        
+    
+    
+            var circle_marker_a9d782fa39f7b2c1067025a5ba7a143f = L.circleMarker(
+                [19.4326, -99.1332],
+                {"bubblingMouseEvents": true, "color": "#f97018ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97018ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.84, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_9a8b7d9948670017938377b618b1220b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_64de79675cb7a7164a56539444dd1681 = $(`<div id="html_64de79675cb7a7164a56539444dd1681" style="width: 100.0%; height: 100.0%;"><b>Mexico City, Mexico</b><br>Activity index: 68.40<br>Events within 500 km: 726<br>Strong events: 24<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_9a8b7d9948670017938377b618b1220b.setContent(html_64de79675cb7a7164a56539444dd1681);
+            
+        
+
+        circle_marker_a9d782fa39f7b2c1067025a5ba7a143f.bindPopup(popup_9a8b7d9948670017938377b618b1220b)
+        ;
+
+        
+    
+    
+            var circle_marker_c9b61c220ca959543d3ab1fa6e41a121 = L.circleMarker(
+                [37.9838, 23.7275],
+                {"bubblingMouseEvents": true, "color": "#f87715ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f87715ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.443999999999999, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_6c8d4b6bb1bfc993cf485f4748714d1b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bc43d96dfaaef9f82b0b8452133ddea0 = $(`<div id="html_bc43d96dfaaef9f82b0b8452133ddea0" style="width: 100.0%; height: 100.0%;"><b>Athens, Greece</b><br>Activity index: 64.44<br>Events within 500 km: 1,760<br>Strong events: 36<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_6c8d4b6bb1bfc993cf485f4748714d1b.setContent(html_bc43d96dfaaef9f82b0b8452133ddea0);
+            
+        
+
+        circle_marker_c9b61c220ca959543d3ab1fa6e41a121.bindPopup(popup_6c8d4b6bb1bfc993cf485f4748714d1b)
+        ;
+
+        
+    
+    
+            var circle_marker_1505c523666be104b5a6bd2050703e86 = L.circleMarker(
+                [14.5995, 120.9842],
+                {"bubblingMouseEvents": true, "color": "#f87b14ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f87b14ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.234, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_a9c79f3b864ba02d3eebe4d3939be723 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e6f83bbd1ddf5388bbaf1bc9b103b79e = $(`<div id="html_e6f83bbd1ddf5388bbaf1bc9b103b79e" style="width: 100.0%; height: 100.0%;"><b>Manila, Philippines</b><br>Activity index: 62.34<br>Events within 500 km: 1,793<br>Strong events: 26<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_a9c79f3b864ba02d3eebe4d3939be723.setContent(html_e6f83bbd1ddf5388bbaf1bc9b103b79e);
+            
+        
+
+        circle_marker_1505c523666be104b5a6bd2050703e86.bindPopup(popup_a9c79f3b864ba02d3eebe4d3939be723)
+        ;
+
+        
+    
+    
+            var circle_marker_f81e7ca6f35b80d22c6cb3eb042e062f = L.circleMarker(
+                [-12.0464, -77.0428],
+                {"bubblingMouseEvents": true, "color": "#f68013ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f68013ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.984, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_8fd0f2e64dbfd9d5fdfacd339d2a1d2a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_377f32aeeb56e46c6e045d7afda4edf5 = $(`<div id="html_377f32aeeb56e46c6e045d7afda4edf5" style="width: 100.0%; height: 100.0%;"><b>Lima, Peru</b><br>Activity index: 59.84<br>Events within 500 km: 1,071<br>Strong events: 15<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_8fd0f2e64dbfd9d5fdfacd339d2a1d2a.setContent(html_377f32aeeb56e46c6e045d7afda4edf5);
+            
+        
+
+        circle_marker_f81e7ca6f35b80d22c6cb3eb042e062f.bindPopup(popup_8fd0f2e64dbfd9d5fdfacd339d2a1d2a)
+        ;
+
+        
+    
+    
+            var circle_marker_13097e8d3cf641556018b81d25f70d60 = L.circleMarker(
+                [-41.2866, 174.7756],
+                {"bubblingMouseEvents": true, "color": "#f68113ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f68113ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.954, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_af4a76141e3d10d37d1f9f5c0f70ddff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_eed05f48323c618eb527ebad414e1119 = $(`<div id="html_eed05f48323c618eb527ebad414e1119" style="width: 100.0%; height: 100.0%;"><b>Wellington, New Zealand</b><br>Activity index: 59.54<br>Events within 500 km: 1,001<br>Strong events: 15<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_af4a76141e3d10d37d1f9f5c0f70ddff.setContent(html_eed05f48323c618eb527ebad414e1119);
+            
+        
+
+        circle_marker_13097e8d3cf641556018b81d25f70d60.bindPopup(popup_af4a76141e3d10d37d1f9f5c0f70ddff)
+        ;
+
+        
+    
+    
+            var circle_marker_d728512d78de801425750a4e82d56272 = L.circleMarker(
+                [27.7172, 85.324],
+                {"bubblingMouseEvents": true, "color": "#f58512ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f58512ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.708, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_1ec2843c6628e8be27f738eb22e2313a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_469e0553673f33a4f12f2f3315c38b93 = $(`<div id="html_469e0553673f33a4f12f2f3315c38b93" style="width: 100.0%; height: 100.0%;"><b>Kathmandu, Nepal</b><br>Activity index: 57.08<br>Events within 500 km: 462<br>Strong events: 12<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_1ec2843c6628e8be27f738eb22e2313a.setContent(html_469e0553673f33a4f12f2f3315c38b93);
+            
+        
+
+        circle_marker_d728512d78de801425750a4e82d56272.bindPopup(popup_1ec2843c6628e8be27f738eb22e2313a)
+        ;
+
+        
+    
+    
+            var circle_marker_e704a44ced68c67f2fa124dcd75c73b4 = L.circleMarker(
+                [37.7749, -122.4194],
+                {"bubblingMouseEvents": true, "color": "#f48911ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f48911ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.535, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_891249a857d515d48a8e809187aaa755 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e1cc3762ed7eb9c705fd037ad5fc36d9 = $(`<div id="html_e1cc3762ed7eb9c705fd037ad5fc36d9" style="width: 100.0%; height: 100.0%;"><b>San Francisco, USA</b><br>Activity index: 55.35<br>Events within 500 km: 251<br>Strong events: 14<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_891249a857d515d48a8e809187aaa755.setContent(html_e1cc3762ed7eb9c705fd037ad5fc36d9);
+            
+        
+
+        circle_marker_e704a44ced68c67f2fa124dcd75c73b4.bindPopup(popup_891249a857d515d48a8e809187aaa755)
+        ;
+
+        
+    
+    
+            var circle_marker_d9dd8d00f5f7933cd5648502dd507372 = L.circleMarker(
+                [41.0082, 28.9784],
+                {"bubblingMouseEvents": true, "color": "#f2910fff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f2910fff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.099, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_c156a4d5e3bc5a88e31118f320e3d87e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5d45b94e6d7c17f82c04feda56b8808e = $(`<div id="html_5d45b94e6d7c17f82c04feda56b8808e" style="width: 100.0%; height: 100.0%;"><b>Istanbul, Türkiye</b><br>Activity index: 50.99<br>Events within 500 km: 393<br>Strong events: 13<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_c156a4d5e3bc5a88e31118f320e3d87e.setContent(html_5d45b94e6d7c17f82c04feda56b8808e);
+            
+        
+
+        circle_marker_d9dd8d00f5f7933cd5648502dd507372.bindPopup(popup_c156a4d5e3bc5a88e31118f320e3d87e)
+        ;
+
+        
+    
+    
+            var circle_marker_0cb584c85c2ddb83931653d3e0e9593c = L.circleMarker(
+                [34.0522, -118.2437],
+                {"bubblingMouseEvents": true, "color": "#f1960eff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f1960eff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.870000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_7efa2be57cfc346bd755abdfe8803cdc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_31b5aa289a7746b474fa21dc6eb72315 = $(`<div id="html_31b5aa289a7746b474fa21dc6eb72315" style="width: 100.0%; height: 100.0%;"><b>Los Angeles, USA</b><br>Activity index: 48.70<br>Events within 500 km: 260<br>Strong events: 7<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_7efa2be57cfc346bd755abdfe8803cdc.setContent(html_31b5aa289a7746b474fa21dc6eb72315);
+            
+        
+
+        circle_marker_0cb584c85c2ddb83931653d3e0e9593c.bindPopup(popup_7efa2be57cfc346bd755abdfe8803cdc)
+        ;
+
+        
+    
+    
+            var circle_marker_9d1d63bbe946d6c4dc43beb69d02d054 = L.circleMarker(
+                [41.9028, 12.4964],
+                {"bubblingMouseEvents": true, "color": "#eda70aff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eda70aff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.954, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_517b97f59701874b22463803d26d9f89 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8e992630e2d66ec6b381b270457c0040 = $(`<div id="html_8e992630e2d66ec6b381b270457c0040" style="width: 100.0%; height: 100.0%;"><b>Rome, Italy</b><br>Activity index: 39.54<br>Events within 500 km: 270<br>Strong events: 7<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_517b97f59701874b22463803d26d9f89.setContent(html_8e992630e2d66ec6b381b270457c0040);
+            
+        
+
+        circle_marker_9d1d63bbe946d6c4dc43beb69d02d054.bindPopup(popup_517b97f59701874b22463803d26d9f89)
+        ;
+
+        
+    
+    
+            var circle_marker_4051d729abd1f1f072db78d198b27cbe = L.circleMarker(
+                [22.5726, 88.3639],
+                {"bubblingMouseEvents": true, "color": "#b6b81eff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b6b81eff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.466, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_d86c4a31cb4d6628d8a374af6a249548 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3ec393487cff0f842f6c4cb92ec61bc0 = $(`<div id="html_3ec393487cff0f842f6c4cb92ec61bc0" style="width: 100.0%; height: 100.0%;"><b>Kolkata, India</b><br>Activity index: 24.66<br>Events within 500 km: 83<br>Strong events: 1<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_d86c4a31cb4d6628d8a374af6a249548.setContent(html_3ec393487cff0f842f6c4cb92ec61bc0);
+            
+        
+
+        circle_marker_4051d729abd1f1f072db78d198b27cbe.bindPopup(popup_d86c4a31cb4d6628d8a374af6a249548)
+        ;
+
+        
+    
+    
+            var circle_marker_c1fbb4b194a913e45245063f7a99d04c = L.circleMarker(
+                [28.6139, 77.209],
+                {"bubblingMouseEvents": true, "color": "#adb922ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#adb922ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.321, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_0f2ef313a3ccc5d7b3f5ac674b29f72c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_840f5d256cd85b4e9986ce9726a244f2 = $(`<div id="html_840f5d256cd85b4e9986ce9726a244f2" style="width: 100.0%; height: 100.0%;"><b>Delhi, India</b><br>Activity index: 23.21<br>Events within 500 km: 177<br>Strong events: 0<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_0f2ef313a3ccc5d7b3f5ac674b29f72c.setContent(html_840f5d256cd85b4e9986ce9726a244f2);
+            
+        
+
+        circle_marker_c1fbb4b194a913e45245063f7a99d04c.bindPopup(popup_0f2ef313a3ccc5d7b3f5ac674b29f72c)
+        ;
+
+        
+    
+    
+            var circle_marker_de83b28a6b05a38d7e67e5f5f13ceb5c = L.circleMarker(
+                [19.076, 72.8777],
+                {"bubblingMouseEvents": true, "color": "#71be3cff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#71be3cff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.319, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_752749e2d759c1f1d28ca0177f289b6c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f9bfdb3d26f446b22ea391abd45afef3 = $(`<div id="html_f9bfdb3d26f446b22ea391abd45afef3" style="width: 100.0%; height: 100.0%;"><b>Mumbai, India</b><br>Activity index: 13.19<br>Events within 500 km: 18<br>Strong events: 0<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_752749e2d759c1f1d28ca0177f289b6c.setContent(html_f9bfdb3d26f446b22ea391abd45afef3);
+            
+        
+
+        circle_marker_de83b28a6b05a38d7e67e5f5f13ceb5c.bindPopup(popup_752749e2d759c1f1d28ca0177f289b6c)
+        ;
+
+        
+    
+    
+            var circle_marker_9bd22936ebbb70188b4f14917b471824 = L.circleMarker(
+                [17.385, 78.4867],
+                {"bubblingMouseEvents": true, "color": "#5dc044ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5dc044ff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.984, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_de6b725ee9accaac87f4fc9fc35bd2ee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e3afa73260feab31dc2f25b4412fb176 = $(`<div id="html_e3afa73260feab31dc2f25b4412fb176" style="width: 100.0%; height: 100.0%;"><b>Hyderabad, India</b><br>Activity index: 9.84<br>Events within 500 km: 8<br>Strong events: 0<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_de6b725ee9accaac87f4fc9fc35bd2ee.setContent(html_e3afa73260feab31dc2f25b4412fb176);
+            
+        
+
+        circle_marker_9bd22936ebbb70188b4f14917b471824.bindPopup(popup_de6b725ee9accaac87f4fc9fc35bd2ee)
+        ;
+
+        
+    
+    
+            var circle_marker_452cab57be2564d4c06a01df64bc3887 = L.circleMarker(
+                [13.0827, 80.2707],
+                {"bubblingMouseEvents": true, "color": "#47c24eff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#47c24eff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.621, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_b084a1d29e257e31450ada6503150f16 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e12e5df9729fe048fee61d9c7e544fd8 = $(`<div id="html_e12e5df9729fe048fee61d9c7e544fd8" style="width: 100.0%; height: 100.0%;"><b>Chennai, India</b><br>Activity index: 6.21<br>Events within 500 km: 3<br>Strong events: 0<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_b084a1d29e257e31450ada6503150f16.setContent(html_e12e5df9729fe048fee61d9c7e544fd8);
+            
+        
+
+        circle_marker_452cab57be2564d4c06a01df64bc3887.bindPopup(popup_b084a1d29e257e31450ada6503150f16)
+        ;
+
+        
+    
+    
+            var circle_marker_af9a3d1f6301b16a77d32a76d0d4ede7 = L.circleMarker(
+                [12.9716, 77.5946],
+                {"bubblingMouseEvents": true, "color": "#47c24eff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#47c24eff", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.621, "stroke": true, "weight": 3}
+            ).addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+        
+    
+        var popup_88f37742819ae1c48b597ad93fc8a906 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e4c2f6c5ea6ddba12eb5d52dcb4e88b1 = $(`<div id="html_e4c2f6c5ea6ddba12eb5d52dcb4e88b1" style="width: 100.0%; height: 100.0%;"><b>Bengaluru, India</b><br>Activity index: 6.21<br>Events within 500 km: 3<br>Strong events: 0<br>Historical activity only; not a hazard forecast.</div>`)[0];
+                popup_88f37742819ae1c48b597ad93fc8a906.setContent(html_e4c2f6c5ea6ddba12eb5d52dcb4e88b1);
+            
+        
+
+        circle_marker_af9a3d1f6301b16a77d32a76d0d4ede7.bindPopup(popup_88f37742819ae1c48b597ad93fc8a906)
+        ;
+
+        
+    
+    
+    var color_map_37553034d3aba1b6e2ced672907a9576 = {};
+
+    
+    color_map_37553034d3aba1b6e2ced672907a9576.color = d3.scale.threshold()
+              .domain([0.0, 0.20040080160320642, 0.40080160320641284, 0.6012024048096193, 0.8016032064128257, 1.002004008016032, 1.2024048096192386, 1.402805611222445, 1.6032064128256514, 1.8036072144288577, 2.004008016032064, 2.2044088176352705, 2.404809619238477, 2.6052104208416833, 2.80561122244489, 3.006012024048096, 3.2064128256513027, 3.406813627254509, 3.6072144288577155, 3.8076152304609217, 4.008016032064128, 4.208416833667335, 4.408817635270541, 4.609218436873747, 4.809619238476954, 5.01002004008016, 5.210420841683367, 5.410821643286573, 5.61122244488978, 5.811623246492986, 6.012024048096192, 6.212424849699399, 6.412825651302605, 6.613226452905812, 6.813627254509018, 7.014028056112225, 7.214428857715431, 7.414829659318637, 7.615230460921843, 7.81563126252505, 8.016032064128256, 8.216432865731463, 8.41683366733467, 8.617234468937875, 8.817635270541082, 9.01803607214429, 9.218436873747494, 9.418837675350701, 9.619238476953909, 9.819639278557114, 10.02004008016032, 10.220440881763528, 10.420841683366733, 10.62124248496994, 10.821643286573146, 11.022044088176353, 11.22244488977956, 11.422845691382765, 11.623246492985972, 11.823647294589179, 12.024048096192384, 12.224448897795591, 12.424849699398798, 12.625250501002004, 12.82565130260521, 13.026052104208416, 13.226452905811623, 13.42685370741483, 13.627254509018035, 13.827655310621243, 14.02805611222445, 14.228456913827655, 14.428857715430862, 14.629258517034069, 14.829659318637274, 15.030060120240481, 15.230460921843687, 15.430861723446894, 15.6312625250501, 15.831663326653306, 16.03206412825651, 16.23246492985972, 16.432865731462925, 16.63326653306613, 16.83366733466934, 17.034068136272545, 17.23446893787575, 17.43486973947896, 17.635270541082164, 17.83567134268537, 18.03607214428858, 18.236472945891784, 18.43687374749499, 18.637274549098198, 18.837675350701403, 19.03807615230461, 19.238476953907817, 19.438877755511022, 19.639278557114228, 19.839679358717436, 20.04008016032064, 20.240480961923847, 20.440881763527056, 20.64128256513026, 20.841683366733466, 21.04208416833667, 21.24248496993988, 21.442885771543086, 21.64328657314629, 21.8436873747495, 22.044088176352705, 22.24448897795591, 22.44488977955912, 22.645290581162325, 22.84569138276553, 23.04609218436874, 23.246492985971944, 23.44689378757515, 23.647294589178358, 23.847695390781563, 24.04809619238477, 24.248496993987978, 24.448897795591183, 24.649298597194388, 24.849699398797597, 25.050100200400802, 25.250501002004007, 25.450901803607213, 25.65130260521042, 25.851703406813627, 26.052104208416832, 26.25250501002004, 26.452905811623246, 26.65330661322645, 26.85370741482966, 27.054108216432866, 27.25450901803607, 27.45490981963928, 27.655310621242485, 27.85571142284569, 28.0561122244489, 28.256513026052104, 28.45691382765531, 28.65731462925852, 28.857715430861724, 29.05811623246493, 29.258517034068138, 29.458917835671343, 29.65931863727455, 29.859719438877754, 30.060120240480963, 30.260521042084168, 30.460921843687373, 30.661322645290582, 30.861723446893787, 31.062124248496993, 31.2625250501002, 31.462925851703407, 31.663326653306612, 31.86372745490982, 32.06412825651302, 32.26452905811623, 32.46492985971944, 32.66533066132264, 32.86573146292585, 33.06613226452906, 33.26653306613226, 33.46693386773547, 33.66733466933868, 33.86773547094188, 34.06813627254509, 34.2685370741483, 34.4689378757515, 34.66933867735471, 34.86973947895792, 35.07014028056112, 35.27054108216433, 35.47094188376754, 35.67134268537074, 35.87174348697395, 36.07214428857716, 36.27254509018036, 36.47294589178357, 36.673346693386776, 36.87374749498998, 37.07414829659319, 37.274549098196395, 37.4749498997996, 37.675350701402806, 37.875751503006015, 38.07615230460922, 38.276553106212425, 38.476953907815634, 38.677354709418836, 38.877755511022045, 39.078156312625254, 39.278557114228455, 39.478957915831664, 39.67935871743487, 39.879759519038075, 40.08016032064128, 40.28056112224449, 40.480961923847694, 40.6813627254509, 40.88176352705411, 41.08216432865731, 41.28256513026052, 41.482965931863724, 41.68336673346693, 41.88376753507014, 42.08416833667334, 42.28456913827655, 42.48496993987976, 42.68537074148296, 42.88577154308617, 43.08617234468938, 43.28657314629258, 43.48697394789579, 43.687374749499, 43.8877755511022, 44.08817635270541, 44.28857715430862, 44.48897795591182, 44.68937875751503, 44.88977955911824, 45.09018036072144, 45.29058116232465, 45.49098196392786, 45.69138276553106, 45.89178356713427, 46.09218436873748, 46.29258517034068, 46.49298597194389, 46.6933867735471, 46.8937875751503, 47.09418837675351, 47.294589178356716, 47.49498997995992, 47.69539078156313, 47.895791583166336, 48.09619238476954, 48.296593186372746, 48.496993987975955, 48.69739478957916, 48.897795591182366, 49.098196392785574, 49.298597194388776, 49.498997995991985, 49.699398797595194, 49.899799599198396, 50.100200400801604, 50.300601202404806, 50.501002004008015, 50.701402805611224, 50.901803607214426, 51.102204408817634, 51.30260521042084, 51.503006012024045, 51.703406813627254, 51.90380761523046, 52.104208416833664, 52.30460921843687, 52.50501002004008, 52.705410821643284, 52.90581162324649, 53.1062124248497, 53.3066132264529, 53.50701402805611, 53.70741482965932, 53.90781563126252, 54.10821643286573, 54.30861723446894, 54.50901803607214, 54.70941883767535, 54.90981963927856, 55.11022044088176, 55.31062124248497, 55.51102204408818, 55.71142284569138, 55.91182364729459, 56.1122244488978, 56.312625250501, 56.51302605210421, 56.71342685370742, 56.91382765531062, 57.11422845691383, 57.31462925851704, 57.51503006012024, 57.71543086172345, 57.91583166332666, 58.11623246492986, 58.31663326653307, 58.517034068136276, 58.71743486973948, 58.91783567134269, 59.11823647294589, 59.3186372745491, 59.519038076152306, 59.71943887775551, 59.91983967935872, 60.120240480961925, 60.32064128256513, 60.521042084168336, 60.721442885771545, 60.921843687374746, 61.122244488977955, 61.322645290581164, 61.523046092184366, 61.723446893787575, 61.92384769539078, 62.124248496993985, 62.324649298597194, 62.5250501002004, 62.725450901803605, 62.92585170340681, 63.12625250501002, 63.326653306613224, 63.52705410821643, 63.72745490981964, 63.92785571142284, 64.12825651302605, 64.32865731462925, 64.52905811623246, 64.72945891783567, 64.92985971943888, 65.13026052104209, 65.33066132264528, 65.53106212424849, 65.7314629258517, 65.93186372745491, 66.13226452905812, 66.33266533066133, 66.53306613226452, 66.73346693386773, 66.93386773547094, 67.13426853707415, 67.33466933867736, 67.53507014028057, 67.73547094188376, 67.93587174348697, 68.13627254509018, 68.33667334669339, 68.5370741482966, 68.7374749498998, 68.937875751503, 69.13827655310621, 69.33867735470942, 69.53907815631263, 69.73947895791584, 69.93987975951904, 70.14028056112224, 70.34068136272545, 70.54108216432866, 70.74148296593187, 70.94188376753507, 71.14228456913828, 71.34268537074148, 71.54308617234469, 71.7434869739479, 71.9438877755511, 72.14428857715431, 72.34468937875752, 72.54509018036072, 72.74549098196393, 72.94589178356713, 73.14629258517034, 73.34669338677355, 73.54709418837675, 73.74749498997996, 73.94789579158316, 74.14829659318637, 74.34869739478958, 74.54909819639279, 74.74949899799599, 74.9498997995992, 75.1503006012024, 75.35070140280561, 75.55110220440882, 75.75150300601203, 75.95190380761522, 76.15230460921843, 76.35270541082164, 76.55310621242485, 76.75350701402806, 76.95390781563127, 77.15430861723446, 77.35470941883767, 77.55511022044088, 77.75551102204409, 77.9559118236473, 78.15631262525051, 78.3567134268537, 78.55711422845691, 78.75751503006012, 78.95791583166333, 79.15831663326654, 79.35871743486975, 79.55911823647294, 79.75951903807615, 79.95991983967936, 80.16032064128257, 80.36072144288578, 80.56112224448898, 80.76152304609218, 80.96192384769539, 81.1623246492986, 81.3627254509018, 81.56312625250501, 81.76352705410822, 81.96392785571142, 82.16432865731463, 82.36472945891784, 82.56513026052104, 82.76553106212425, 82.96593186372745, 83.16633266533066, 83.36673346693387, 83.56713426853707, 83.76753507014028, 83.96793587174349, 84.16833667334669, 84.3687374749499, 84.5691382765531, 84.76953907815631, 84.96993987975952, 85.17034068136273, 85.37074148296593, 85.57114228456913, 85.77154308617234, 85.97194388777555, 86.17234468937876, 86.37274549098197, 86.57314629258516, 86.77354709418837, 86.97394789579158, 87.17434869739479, 87.374749498998, 87.57515030060121, 87.7755511022044, 87.97595190380761, 88.17635270541082, 88.37675350701403, 88.57715430861724, 88.77755511022045, 88.97795591182364, 89.17835671342685, 89.37875751503006, 89.57915831663327, 89.77955911823648, 89.97995991983969, 90.18036072144288, 90.38076152304609, 90.5811623246493, 90.78156312625251, 90.98196392785572, 91.18236472945891, 91.38276553106212, 91.58316633266533, 91.78356713426854, 91.98396793587175, 92.18436873747495, 92.38476953907815, 92.58517034068136, 92.78557114228457, 92.98597194388778, 93.18637274549098, 93.3867735470942, 93.58717434869739, 93.7875751503006, 93.9879759519038, 94.18837675350701, 94.38877755511022, 94.58917835671343, 94.78957915831663, 94.98997995991984, 95.19038076152304, 95.39078156312625, 95.59118236472946, 95.79158316633267, 95.99198396793587, 96.19238476953907, 96.39278557114228, 96.59318637274549, 96.7935871743487, 96.99398797595191, 97.1943887775551, 97.39478957915831, 97.59519038076152, 97.79559118236473, 97.99599198396794, 98.19639278557115, 98.39679358717434, 98.59719438877755, 98.79759519038076, 98.99799599198397, 99.19839679358718, 99.39879759519039, 99.59919839679358, 99.79959919839679, 100.0])
+              .range(['#22c55eff', '#23c55dff', '#24c55dff', '#25c55cff', '#26c55cff', '#28c55bff', '#29c55bff', '#2ac55aff', '#2bc45aff', '#2cc459ff', '#2ec459ff', '#2fc458ff', '#30c458ff', '#31c457ff', '#33c457ff', '#34c456ff', '#35c456ff', '#36c355ff', '#37c355ff', '#39c354ff', '#3ac353ff', '#3bc353ff', '#3cc352ff', '#3dc352ff', '#3fc351ff', '#40c351ff', '#41c250ff', '#42c250ff', '#43c24fff', '#45c24fff', '#46c24eff', '#47c24eff', '#48c24dff', '#49c24dff', '#4bc24cff', '#4cc14cff', '#4dc14bff', '#4ec14bff', '#50c14aff', '#51c14aff', '#52c149ff', '#53c149ff', '#54c148ff', '#56c148ff', '#57c047ff', '#58c047ff', '#59c046ff', '#5ac045ff', '#5cc045ff', '#5dc044ff', '#5ec044ff', '#5fc043ff', '#60c043ff', '#62c042ff', '#63bf42ff', '#64bf41ff', '#65bf41ff', '#66bf40ff', '#68bf40ff', '#69bf3fff', '#6abf3fff', '#6bbf3eff', '#6cbf3eff', '#6ebe3dff', '#6fbe3dff', '#70be3cff', '#71be3cff', '#73be3bff', '#74be3bff', '#75be3aff', '#76be3aff', '#77be39ff', '#79bd38ff', '#7abd38ff', '#7bbd37ff', '#7cbd37ff', '#7dbd36ff', '#7fbd36ff', '#80bd35ff', '#81bd35ff', '#82bd34ff', '#83bc34ff', '#85bc33ff', '#86bc33ff', '#87bc32ff', '#88bc32ff', '#89bc31ff', '#8bbc31ff', '#8cbc30ff', '#8dbc30ff', '#8ebb2fff', '#8fbb2fff', '#91bb2eff', '#92bb2eff', '#93bb2dff', '#94bb2dff', '#96bb2cff', '#97bb2cff', '#98bb2bff', '#99bb2aff', '#9aba2aff', '#9cba29ff', '#9dba29ff', '#9eba28ff', '#9fba28ff', '#a0ba27ff', '#a2ba27ff', '#a3ba26ff', '#a4ba26ff', '#a5b925ff', '#a6b925ff', '#a8b924ff', '#a9b924ff', '#aab923ff', '#abb923ff', '#acb922ff', '#aeb922ff', '#afb921ff', '#b0b821ff', '#b1b820ff', '#b2b820ff', '#b4b81fff', '#b5b81fff', '#b6b81eff', '#b7b81eff', '#b9b81dff', '#bab81cff', '#bbb71cff', '#bcb71bff', '#bdb71bff', '#bfb71aff', '#c0b71aff', '#c1b719ff', '#c2b719ff', '#c3b718ff', '#c5b718ff', '#c6b617ff', '#c7b617ff', '#c8b616ff', '#c9b616ff', '#cbb615ff', '#ccb615ff', '#cdb614ff', '#ceb614ff', '#cfb613ff', '#d1b613ff', '#d2b512ff', '#d3b512ff', '#d4b511ff', '#d5b511ff', '#d7b510ff', '#d8b50fff', '#d9b50fff', '#dab50eff', '#dcb50eff', '#ddb40dff', '#deb40dff', '#dfb40cff', '#e0b40cff', '#e2b40bff', '#e3b40bff', '#e4b40aff', '#e5b40aff', '#e6b409ff', '#e8b309ff', '#e9b308ff', '#eab308ff', '#eab308ff', '#ebb308ff', '#ebb208ff', '#ebb208ff', '#ebb108ff', '#ebb108ff', '#ebb108ff', '#ebb008ff', '#ebb008ff', '#ebaf08ff', '#ebaf08ff', '#ebaf09ff', '#ecae09ff', '#ecae09ff', '#ecae09ff', '#ecad09ff', '#ecad09ff', '#ecac09ff', '#ecac09ff', '#ecac09ff', '#ecab09ff', '#ecab09ff', '#ecaa09ff', '#edaa0aff', '#edaa0aff', '#eda90aff', '#eda90aff', '#eda90aff', '#eda80aff', '#eda80aff', '#eda70aff', '#eda70aff', '#eda70aff', '#eda60aff', '#eea60aff', '#eea50bff', '#eea50bff', '#eea50bff', '#eea40bff', '#eea40bff', '#eea30bff', '#eea30bff', '#eea30bff', '#eea20bff', '#eea20bff', '#efa20bff', '#efa10bff', '#efa10cff', '#efa00cff', '#efa00cff', '#efa00cff', '#ef9f0cff', '#ef9f0cff', '#ef9e0cff', '#ef9e0cff', '#ef9e0cff', '#f09d0cff', '#f09d0cff', '#f09d0cff', '#f09c0dff', '#f09c0dff', '#f09b0dff', '#f09b0dff', '#f09b0dff', '#f09a0dff', '#f09a0dff', '#f0990dff', '#f1990dff', '#f1990dff', '#f1980dff', '#f1980eff', '#f1980eff', '#f1970eff', '#f1970eff', '#f1960eff', '#f1960eff', '#f1960eff', '#f1950eff', '#f2950eff', '#f2940eff', '#f2940eff', '#f2940eff', '#f2930fff', '#f2930fff', '#f2920fff', '#f2920fff', '#f2920fff', '#f2910fff', '#f2910fff', '#f3910fff', '#f3900fff', '#f3900fff', '#f38f0fff', '#f38f0fff', '#f38f10ff', '#f38e10ff', '#f38e10ff', '#f38d10ff', '#f38d10ff', '#f38d10ff', '#f48c10ff', '#f48c10ff', '#f48c10ff', '#f48b10ff', '#f48b10ff', '#f48a10ff', '#f48a11ff', '#f48a11ff', '#f48911ff', '#f48911ff', '#f48811ff', '#f58811ff', '#f58811ff', '#f58711ff', '#f58711ff', '#f58711ff', '#f58611ff', '#f58611ff', '#f58512ff', '#f58512ff', '#f58512ff', '#f58412ff', '#f68412ff', '#f68312ff', '#f68312ff', '#f68312ff', '#f68212ff', '#f68212ff', '#f68212ff', '#f68112ff', '#f68113ff', '#f68013ff', '#f68013ff', '#f78013ff', '#f77f13ff', '#f77f13ff', '#f77e13ff', '#f77e13ff', '#f77e13ff', '#f77d13ff', '#f77d13ff', '#f77c14ff', '#f77c14ff', '#f77c14ff', '#f87b14ff', '#f87b14ff', '#f87b14ff', '#f87a14ff', '#f87a14ff', '#f87914ff', '#f87914ff', '#f87914ff', '#f87814ff', '#f87815ff', '#f87715ff', '#f97715ff', '#f97715ff', '#f97615ff', '#f97615ff', '#f97615ff', '#f97515ff', '#f97515ff', '#f97415ff', '#f97415ff', '#f97415ff', '#f97316ff', '#f97316ff', '#f97316ff', '#f97216ff', '#f97217ff', '#f97217ff', '#f97117ff', '#f97117ff', '#f97118ff', '#f97118ff', '#f97018ff', '#f97018ff', '#f97019ff', '#f96f19ff', '#f96f19ff', '#f96f1aff', '#f96f1aff', '#f86e1aff', '#f86e1aff', '#f86e1bff', '#f86d1bff', '#f86d1bff', '#f86d1cff', '#f86d1cff', '#f86c1cff', '#f86c1cff', '#f86c1dff', '#f86b1dff', '#f86b1dff', '#f86b1dff', '#f86b1eff', '#f86a1eff', '#f86a1eff', '#f86a1fff', '#f7691fff', '#f7691fff', '#f7691fff', '#f76920ff', '#f76820ff', '#f76820ff', '#f76821ff', '#f76821ff', '#f76721ff', '#f76721ff', '#f76722ff', '#f76622ff', '#f76622ff', '#f76622ff', '#f76623ff', '#f76523ff', '#f66523ff', '#f66524ff', '#f66424ff', '#f66424ff', '#f66424ff', '#f66425ff', '#f66325ff', '#f66325ff', '#f66326ff', '#f66226ff', '#f66226ff', '#f66226ff', '#f66227ff', '#f66127ff', '#f66127ff', '#f66127ff', '#f66028ff', '#f56028ff', '#f56028ff', '#f56029ff', '#f55f29ff', '#f55f29ff', '#f55f29ff', '#f55e2aff', '#f55e2aff', '#f55e2aff', '#f55e2bff', '#f55d2bff', '#f55d2bff', '#f55d2bff', '#f55c2cff', '#f55c2cff', '#f55c2cff', '#f55c2cff', '#f45b2dff', '#f45b2dff', '#f45b2dff', '#f45a2eff', '#f45a2eff', '#f45a2eff', '#f45a2eff', '#f4592fff', '#f4592fff', '#f4592fff', '#f4582fff', '#f45830ff', '#f45830ff', '#f45830ff', '#f45731ff', '#f45731ff', '#f35731ff', '#f35631ff', '#f35632ff', '#f35632ff', '#f35632ff', '#f35533ff', '#f35533ff', '#f35533ff', '#f35533ff', '#f35434ff', '#f35434ff', '#f35434ff', '#f35334ff', '#f35335ff', '#f35335ff', '#f35335ff', '#f35236ff', '#f25236ff', '#f25236ff', '#f25136ff', '#f25137ff', '#f25137ff', '#f25137ff', '#f25038ff', '#f25038ff', '#f25038ff', '#f24f38ff', '#f24f39ff', '#f24f39ff', '#f24f39ff', '#f24e39ff', '#f24e3aff', '#f24e3aff', '#f14d3aff', '#f14d3bff', '#f14d3bff', '#f14d3bff', '#f14c3bff', '#f14c3cff', '#f14c3cff', '#f14b3cff', '#f14b3dff', '#f14b3dff', '#f14b3dff', '#f14a3dff', '#f14a3eff', '#f14a3eff', '#f1493eff', '#f1493eff', '#f1493fff', '#f0493fff', '#f0483fff', '#f04840ff', '#f04840ff', '#f04740ff', '#f04740ff', '#f04741ff', '#f04741ff', '#f04641ff', '#f04642ff', '#f04642ff', '#f04542ff', '#f04542ff', '#f04543ff', '#f04543ff', '#f04443ff', '#ef4443ff', '#ef4444ff']);
+    
+
+    color_map_37553034d3aba1b6e2ced672907a9576.x = d3.scale.linear()
+              .domain([0.0, 100.0])
+              .range([0, 450 - 50]);
+
+    color_map_37553034d3aba1b6e2ced672907a9576.legend = L.control({position: 'topright'});
+    color_map_37553034d3aba1b6e2ced672907a9576.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_37553034d3aba1b6e2ced672907a9576.legend.addTo(map_8efb9fa56292708120aa93fb6cb29b7f);
+
+    color_map_37553034d3aba1b6e2ced672907a9576.xAxis = d3.svg.axis()
+        .scale(color_map_37553034d3aba1b6e2ced672907a9576.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 33.333333333333336, 66.66666666666667, 100.0]);
+
+    color_map_37553034d3aba1b6e2ced672907a9576.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_37553034d3aba1b6e2ced672907a9576.g = color_map_37553034d3aba1b6e2ced672907a9576.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_37553034d3aba1b6e2ced672907a9576.g.selectAll("rect")
+        .data(color_map_37553034d3aba1b6e2ced672907a9576.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_37553034d3aba1b6e2ced672907a9576.x(color_map_37553034d3aba1b6e2ced672907a9576.color.domain()[i - 1]) : color_map_37553034d3aba1b6e2ced672907a9576.x.range()[0],
+            x1: i < color_map_37553034d3aba1b6e2ced672907a9576.color.domain().length ? color_map_37553034d3aba1b6e2ced672907a9576.x(color_map_37553034d3aba1b6e2ced672907a9576.color.domain()[i]) : color_map_37553034d3aba1b6e2ced672907a9576.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_37553034d3aba1b6e2ced672907a9576.g.call(color_map_37553034d3aba1b6e2ced672907a9576.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Relative historical activity index");
+</script>
+</html>

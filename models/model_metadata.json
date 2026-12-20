@@ -1,0 +1,38 @@
+{
+  "selected_model": "XGBoost",
+  "selection_metric": "validation_average_precision",
+  "features": [
+    "magnitude",
+    "depth_km",
+    "sphere_x",
+    "sphere_y",
+    "sphere_z"
+  ],
+  "threshold": 0.6915425062179565,
+  "parameters": {
+    "max_depth": 5,
+    "learning_rate": 0.1
+  },
+  "training_records": 5915,
+  "validation_records": 1267,
+  "test_records": 1268,
+  "test_metrics": {
+    "model": "XGBoost",
+    "validation_ap": 0.7274031946208281,
+    "threshold": 0.6915425062179565,
+    "accuracy": 0.9684542586750788,
+    "balanced_accuracy": 0.7092562084324852,
+    "precision": 0.71875,
+    "recall": 0.42592592592592593,
+    "f1": 0.5348837209302325,
+    "roc_auc": 0.9574714747696625,
+    "average_precision": 0.6134474019103333,
+    "brier_score": 0.025448380038142204,
+    "log_loss": 0.09655244648456573,
+    "true_negative": 1205,
+    "false_positive": 9,
+    "false_negative": 31,
+    "true_positive": 23
+  },
+  "calibrated": false
+}

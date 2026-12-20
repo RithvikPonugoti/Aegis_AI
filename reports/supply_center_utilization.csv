@@ -1,0 +1,6 @@
+hub,latitude,longitude,capacity,allocated_units,remaining_capacity,utilization_pct
+Hub A,17.385,78.4867,1200,1200,0,100.0
+Hub B,16.5062,80.648,900,900,0,100.0
+Hub C,18.6725,78.0941,800,800,0,100.0
+Hub D,17.9689,79.5941,1000,1000,0,100.0
+Hub E,16.7488,78.0035,600,600,0,100.0

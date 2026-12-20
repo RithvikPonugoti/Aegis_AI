@@ -1,0 +1,32 @@
+event_id,time,place,magnitude,depth_km,alert,model_score
+us6000mgsv,2024-03-05 02:07:32.232+00:00,"240 km NNE of Nagqu, China",5.4,10.0,yellow,0.4314535
+us6000mkfz,2024-03-22 08:52:58.999+00:00,"110 km N of Paciran, Indonesia",6.4,9.471,yellow,0.13977481
+us7000mcpi,2024-04-17 14:14:46.694+00:00,"18 km W of Uwajima, Japan",6.3,32.0,yellow,0.3758819
+us6000mt0s,2024-04-22 18:32:48.439+00:00,"13 km SSW of Hualien City, Taiwan",6.1,10.0,yellow,0.034194455
+us7000mppu,2024-06-02 21:31:39.387+00:00,"40 km NE of Anamizu, Japan",5.7,9.0,yellow,0.16662034
+us6000n8tq,2024-06-28 05:36:36.902+00:00,"10 km WSW of Atiquipa, Peru",7.2,24.0,yellow,0.08517054
+us7000nr0v,2024-11-10 16:49:50.426+00:00,"42 km SSW of Bartolomé Masó, Cuba",6.8,14.0,yellow,0.49869093
+us7000nx79,2024-12-09 03:50:29.291+00:00,"2 km SSE of Conchagua, El Salvador",5.6,10.0,yellow,0.011891036
+us7000nzf3,2024-12-17 01:47:25.741+00:00,"24 km WNW of Port-Vila, Vanuatu",7.3,54.372,yellow,0.001526739
+us6000q5ps,2025-04-13 02:24:57.717+00:00,"41 km S of Kyaukse, Burma (Myanmar)",5.3,10.0,orange,0.10214854
+us6000q5q8,2025-04-13 04:24:00.966+00:00,"42 km ESE of Rasht, Tajikistan",5.8,8.0,yellow,0.31387824
+us7000pv06,2025-04-25 11:44:52.634+00:00,"19 km NE of Esmeraldas, Ecuador",6.3,18.0,yellow,0.010781022
+us7000pyq7,2025-05-11 21:11:22.060+00:00,"126 km W of Rikaze, China",5.5,9.0,yellow,0.32373995
+us7000q0pq,2025-05-22 03:19:35.518+00:00,"66 km SE of Emporeío, Greece",6.2,64.0,yellow,0.5169241
+us6000qigd,2025-06-06 17:15:06.807+00:00,"45 km SW of Diego de Almagro, Chile",6.4,75.0,yellow,0.5705298
+us6000qixr,2025-06-08 13:08:05.797+00:00,"15 km NE of Paratebueno, Colombia",6.3,9.0,yellow,0.4170981
+us6000qkg7,2025-06-15 16:35:29.241+00:00,"37 km WSW of Callao, Peru",5.6,40.0,yellow,0.20397057
+us7000qbfv,2025-07-08 21:41:31.063+00:00,"3 km SSW of Amatitlán, Guatemala",5.7,10.0,yellow,0.013759212
+us7000qdyl,2025-07-20 06:49:04.327+00:00,"2025 Eastern Kamchatka, Russia Earthquake",7.4,34.0,red,0.5892443
+us6000qw58,2025-07-29 21:21:47.885+00:00,"4 km WNW of Jerez, Guatemala",5.6,11.913,yellow,0.0017471494
+us6000qw59,2025-07-29 21:25:23.916+00:00,"6 km SE of Comapa, Guatemala",5.7,10.0,yellow,0.013368053
+us6000qw6q,2025-07-30 00:09:58.961+00:00,"125 km SE of Petropavlovsk-Kamchatsky, Russia",6.9,36.622,yellow,0.12703352
+us6000r1n3,2025-08-16 22:38:52.030+00:00,"13 km NNW of Poso, Indonesia",5.8,8.0,yellow,0.050274093
+us7000qr6h,2025-08-26 20:33:38.281+00:00,"21 km ENE of Novokayakent, Russia",5.4,66.28,yellow,0.0057096956
+us7000qtst,2025-09-04 16:56:26.361+00:00,"40 km WSW of Asadābād, Afghanistan",5.6,16.505,red,0.164078
+us7000qw56,2025-09-14 11:11:51.373+00:00,"11 km ESE of Udalguri, India",5.5,29.0,orange,0.0076814443
+us7000qx2g,2025-09-18 18:58:14.939+00:00,"140 km E of Petropavlovsk-Kamchatsky, Russia",7.8,27.0,orange,0.5230798
+us6000rcqw,2025-09-25 03:51:39.565+00:00,"25 km ENE of Mene Grande, Venezuela",6.3,14.0,yellow,0.1614564
+us6000rcrj,2025-09-25 06:55:38.881+00:00,"19 km E of Mene Grande, Venezuela",5.3,12.195,yellow,0.07565909
+us6000rfbw,2025-10-07 11:35:28.903+00:00,"20 km SSE of Yangī Qal‘ah, Afghanistan",5.1,10.0,yellow,0.36249086
+us6000rpht,2025-11-21 04:38:28.942+00:00,"14 km ESE of Tungi, Bangladesh",5.4,27.0,yellow,0.001959494
